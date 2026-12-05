@@ -4,20 +4,17 @@ const boxesRoot = document.querySelector('#boxes');
 const search = document.querySelector('#search');
 const missing = document.querySelector('#missing');
 const boxPicker = document.querySelector('#box-picker');
-const regionList = document.querySelector('#region-list');
 const status = document.querySelector('#link-status');
 const manualCopy = document.querySelector('#manual-copy');
 const progressUrl = document.querySelector('#progress-url');
-const ownedCount = document.querySelector('#owned-count');
-const slotCount = document.querySelector('#slot-count');
 const progressBar = document.querySelector('#collection-progress');
-const completionCount = document.querySelector('#complete-boxes');
 const percentage = document.querySelector('#percentage');
 const viewCount = document.querySelector('#view-count');
 const emptyState = document.querySelector('#empty-state');
 
 const atlasColumns = 24;
-const regionChoices = new Map();
+const regionOptions = new Map();
+const percentFormat = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 });
 let progress = new Uint8Array(progressByteCount);
 let linkUnreadable = false;
 let filterFrame = 0;
@@ -54,7 +51,7 @@ function buildBox([region, label, entries], boxIndex) {
   section.setAttribute('aria-labelledby', 'box-title-' + number);
   const header = make('header', 'box-header');
   const labelGroup = make('div', 'box-label');
-  const title = make('h3', '', 'Box ' + number);
+  const title = make('h2', '', 'Box ' + number);
   title.id = 'box-title-' + number;
   labelGroup.append(title, make('span', 'box-category', caption));
   const count = make('span', 'box-count');
@@ -92,22 +89,18 @@ function buildBox([region, label, entries], boxIndex) {
 
   section.append(header, grid);
 
-  if (!regionChoices.has(region)) {
+  if (!regionOptions.has(region)) {
     const options = document.createElement('optgroup');
     options.label = region;
     boxPicker.append(options);
-    const button = make('button', 'region-button', region);
-    button.type = 'button';
-    button.addEventListener('click', () => jumpToBox(boxIndex));
-    regionList.append(button);
-    regionChoices.set(region, { options, button });
+    regionOptions.set(region, options);
   }
 
   const option = document.createElement('option');
   option.value = boxIndex;
   option.text = 'Box ' + number + ' · ' + caption;
-  regionChoices.get(region).options.append(option);
-  return { section, slots, count, option, region };
+  regionOptions.get(region).append(option);
+  return { section, slots, count, option };
 }
 
 const boxes = dexCatalog.map(buildBox);
@@ -115,7 +108,6 @@ const renderedBoxes = document.createDocumentFragment();
 for (const box of boxes) renderedBoxes.append(box.section);
 boxesRoot.append(renderedBoxes);
 const total = boxes.reduce((count, box) => count + box.slots.length, 0);
-slotCount.textContent = total.toLocaleString();
 progressBar.max = total;
 
 function announce(message) {
@@ -125,7 +117,6 @@ function announce(message) {
 
 function updateProgress() {
   let owned = 0;
-  let complete = 0;
 
   for (const box of boxes) {
     let inBox = 0;
@@ -137,13 +128,10 @@ function updateProgress() {
     box.count.textContent = inBox + ' / ' + box.slots.length;
     box.section.dataset.complete = inBox === box.slots.length;
     owned += inBox;
-    if (inBox === box.slots.length) complete++;
   }
 
-  ownedCount.textContent = owned.toLocaleString();
   progressBar.value = owned;
-  completionCount.textContent = complete + ' of ' + boxes.length + ' boxes complete';
-  percentage.textContent = Math.floor(owned * 100 / total) + '%';
+  percentage.textContent = percentFormat.format(owned / total) + ' owned';
 }
 
 function matchesSearch(slot, words) {
@@ -161,7 +149,6 @@ function applyFilters() {
   const words = searchWords(search.value);
   const searching = words.length > 0;
   const filtersOn = searching || missing.checked;
-  const visibleRegions = new Set();
   let matched = 0;
 
   for (const box of boxes) {
@@ -175,12 +162,7 @@ function applyFilters() {
 
     box.section.hidden = inBox === 0;
     box.option.disabled = inBox === 0;
-    if (inBox) visibleRegions.add(box.region);
     matched += inBox;
-  }
-
-  for (const [region, { button }] of regionChoices) {
-    button.disabled = !visibleRegions.has(region);
   }
 
   emptyState.hidden = matched > 0;
@@ -188,7 +170,7 @@ function applyFilters() {
   boxesRoot.classList.toggle('search-active', searching);
   viewCount.textContent = filtersOn
     ? matched.toLocaleString() + (matched === 1 ? ' match' : ' matches')
-    : boxes.length + ' boxes';
+    : '';
 }
 
 function restoreProgress() {
@@ -203,10 +185,9 @@ function restoreProgress() {
 
 function jumpToBox(index) {
   const box = boxes[index];
-  const target = box.section.hidden ? boxes.find(item => item.region === box.region && !item.section.hidden) : box;
-  if (!target) return;
-  target.section.scrollIntoView({ block: 'start' });
-  const heading = target.section.querySelector('h3');
+  if (!box || box.section.hidden) return;
+  box.section.scrollIntoView({ block: 'start' });
+  const heading = box.section.querySelector('h2');
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
 }
