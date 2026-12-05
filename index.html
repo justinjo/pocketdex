@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183931">
+  <meta name="description" content="A personal Pokémon HOME checklist, organized into 60 boxes.">
+  <title>Living Dex</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="progress.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="brand-icon" aria-hidden="true"></span>
+      <div>
+        <div class="masthead-label">Pokémon HOME</div>
+        <h1>Living Dex</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Collection overview">
+      <section class="summary">
+        <h2>Collection progress</h2>
+        <div class="summary-total"><strong id="owned-count">0</strong><span> / <span id="slot-count">0</span> owned</span></div>
+        <progress id="collection-progress" aria-label="Collection progress" value="0" max="1"></progress>
+        <div class="summary-detail"><span id="complete-boxes">0 of 60 boxes complete</span><span id="percentage">0%</span></div>
+      </section>
+      <nav class="regions" aria-label="Jump to a region">
+        <h2>Regions</h2>
+        <div id="region-list"></div>
+      </nav>
+    </aside>
+
+    <section class="collection" aria-labelledby="collection-heading">
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <h2 id="collection-heading">Storage boxes</h2>
+          <span id="view-count" class="view-count" role="status">60 boxes</span>
+          <button class="copy-button" id="copy-link" type="button">Copy progress link</button>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="sr-only">Search by Pokémon name, form, or National Dex number</span>
+            <input id="search" type="search" placeholder="Name, form, or Dex number" autocomplete="off">
+          </label>
+          <label class="missing-filter"><input id="missing" type="checkbox"> Missing only</label>
+          <label class="box-picker">
+            <span class="sr-only">Jump to a box</span>
+            <select id="box-picker"><option value="">Jump to box</option></select>
+          </label>
+        </div>
+      </div>
+
+      <p class="link-status" id="link-status" role="status" hidden></p>
+      <label class="manual-copy" id="manual-copy" hidden>
+        Select and copy this progress link
+        <input type="text" id="progress-url" readonly>
+      </label>
+      <noscript><p class="empty-state">Enable JavaScript to view the boxes and track your collection.</p></noscript>
+      <div id="boxes"></div>
+      <p class="empty-state" id="empty-state" hidden>No Pokémon match your filters.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Box order from <a href="https://classic.pokepc.net/apps/livingdex/cmmfdla1p023yrxxez6jfdhze">PokéPC Classic</a>. Pixel sprites from <a href="https://play.pokemonshowdown.com/">Pokémon Showdown</a>, with custom icons and recolors for some forms.</p>
+  </footer>
+</body>
+</html>
