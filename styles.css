@@ -41,11 +41,12 @@ h1 {
 .copy-button, .collection-progress {
   min-height: 36px;
   border-radius: 7px;
-  padding: 7px 10px;
+  padding-block: 7px;
   font-size: .875rem;
   white-space: nowrap;
 }
 .copy-button {
+  padding-inline: 10px;
   color: #f1f1df;
   background: #294a3e;
   border: 1px solid #637e62;
@@ -67,6 +68,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding-inline: 18px;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid #d7e0d6;
@@ -293,7 +295,7 @@ progress::-moz-progress-bar { background: #539270; border-radius: 100px; }
   .slot-caption { font-size: .8rem; }
 }
 @media (max-width: 720px) {
-  .copy-button, .collection-progress { padding-inline: 9px; }
+  .copy-button { padding-inline: 9px; }
   .workspace { padding: 12px 12px 23px; }
   .footer { padding-inline: 12px; }
 }
