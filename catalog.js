@@ -1,4 +1,4 @@
-// Box and slot order is the v3 progress link layout.
+// Progress links use this box and slot order.
 // Pokémon names from PokéPC Classic. See the page footer for sprite sources.
 const dexCatalog = [
   ["Kanto","",[["Bulbasaur",1,0],["Ivysaur",2,1],["Venusaur",3,2],["Charmander",4,3],["Charmeleon",5,4],["Charizard",6,5],["Squirtle",7,6],["Wartortle",8,7],["Blastoise",9,8],["Caterpie",10,9],["Metapod",11,10],["Butterfree",12,11],["Weedle",13,12],["Kakuna",14,13],["Beedrill",15,14],["Pidgey",16,15],["Pidgeotto",17,16],["Pidgeot",18,17],["Rattata",19,18],["Raticate",20,19],["Spearow",21,20],["Fearow",22,21],["Ekans",23,22],["Arbok",24,23],["Pikachu",25,24],["Raichu",26,25],["Sandshrew",27,26],["Sandslash",28,27],["Nidoran♀",29,28],["Nidorina",30,29]]],

@@ -14,7 +14,9 @@ python3 -m http.server 8000
 
 Checking a slot saves your progress in the URL fragment. Use **Copy progress link** to save or share your checklist.
 
-Version 3 links identify Pokémon by box and slot position in `catalog.js`. Reordering boxes or slots can make an existing link mark different Pokémon as owned.
+The page shortens progress links automatically when opened. Version 3 links still work.
+
+Progress links identify Pokémon by box and slot position in `catalog.js`. Reordering boxes or slots can make an existing link mark different Pokémon as owned.
 
 ## Credits
 

@@ -173,10 +173,19 @@ function applyFilters() {
     : '';
 }
 
+function updateProgressUrl() {
+  const fragment = encodeProgress(progress);
+  if (fragment === location.hash) return;
+  const url = new URL(location.href);
+  url.hash = fragment;
+  history.replaceState(null, '', url);
+}
+
 function restoreProgress() {
   const decoded = decodeProgress(location.hash);
   linkUnreadable = decoded === null;
   progress = decoded ?? new Uint8Array(progressByteCount);
+  if (!linkUnreadable) updateProgressUrl();
   manualCopy.hidden = true;
   announce(linkUnreadable ? 'This progress link could not be read. Checking a slot starts a new link.' : '');
   updateProgress();
@@ -198,7 +207,7 @@ boxesRoot.addEventListener('click', event => {
 
   const index = Number(button.dataset.slot);
   setOwned(progress, index, !isOwned(progress, index));
-  history.replaceState(null, '', encodeProgress(progress));
+  updateProgressUrl();
   linkUnreadable = false;
   manualCopy.hidden = true;
   announce('');
